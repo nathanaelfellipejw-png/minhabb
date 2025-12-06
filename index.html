@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Declaração de Amor</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="theme">
+
+    <audio id="musica" src="musica.mp3" loop></audio>
+
+    <!-- PAINEL DE MÚSICA AO LADO DO CARD -->
+    <div class="music-panel">
+        <button id="playBtn" class="paused">▶</button>
+        <input type="range" id="volSide" min="0" max="1" step="0.01" value="0.15">
+    </div>
+
+    <!-- CARD CENTRAL -->
+    <div class="card">
+        <div class="header">
+            <h1 class="title">Para a pessoa que tem mudado minha vida..💜💚</h1>
+            <p class="subtitle">Babe…💜 </p>
+        </div>
+
+        <div class="message">
+            <p>
+                Eu estou aqui tentando encontrar as palavras certas, mas nenhuma parece grande o suficiente para explicar o que sinto por você. Às vezes eu paro e fico pensando em como alguém tão incrível entrou na minha vida assim, do nada, e deixou tudo tão mais leve… tão mais bonito. E isso realmente me emociona de um jeito que eu nem sei colocar completamente em palavras. 💘
+            </p>
+
+            <p>
+                Esses três meses ao seu lado têm sido simplesmente incríveis. Cada dia que passa eu percebo mais o quanto você ilumina tudo ao meu redor. Você não faz ideia do bem que me faz. Cada mensagem sua, cada “Bom diaaa :3”, cada risadinha digitada… tudo isso mexe comigo. E eu sei que estamos longe, que é apenas tela, ligação, áudio… mas o carinho que sinto por você é tão real. Mais real do que muitas coisas por aí, e às vezes até aperta o peito de tão forte e especial que é. 
+            </p>
+
+            <p>
+                Eu só quero que você saiba que eu estou aqui para você, sempre. Nos dias bons, nos dias ruins, nos dias de bagunça emocional, nos dias de saudade enorme… eu estou aqui. E vou continuar estando, porque você merece alguém que cuide de você com carinho de verdade, e eu quero ser essa pessoa. 💜💚☺️
+            </p>
+
+            <p>
+                Você é o meu cantinho de paz, o meu lugar seguro, my safe place (eu fingindo que sei inglês kkkkk). Você é o motivo de eu sorrir do nada. E isso é tão, mas tão precioso para mim.
+            </p>
+
+            <p>
+                Se eu pudesse, eu te abraçaria agora, bem forte, daqueles abraços que dizem “eu estou aqui” sem precisar de palavra nenhuma.
+            </p>
+
+            <p>
+                Eu te amo tanto… mas tanto… que às vezes até sinto um aperto bom no coração, daquele tipo que só existe quando a gente gosta de verdade. 💗
+            </p>
+
+            <p>
+                Fica comigo, Jamily. Minha neném, minha vida, meu amor enorme. Não só hoje, não só amanhã, não só esta semana, não só este mês… mas sempre. Do jeitinho que for possível, do jeitinho que a vida permitir.
+            </p>
+
+            <span class="quote">
+                Beijinhos virtuais cheios de carinho para você.
+                Da pessoa que te ama…
+                Eu, Nathan. 😚💚 
+            </span>
+
+        </div>
+
+        <div class="controls">
+            <button class="btn btn-outline" onclick="toggleHearts()">Alternar Corações</button>
+        </div>
+    </div>
+
+    <!-- SCRIPT PARA GERAR CORAÇÕES EMOJI 💜 -->
+    <script>
+        const maxHearts = 28;
+
+        function createHeart() {
+            const heart = document.createElement("div");
+            heart.className = "heart depth-" + (1 + Math.floor(Math.random() * 3));
+            heart.textContent = "💜";
+
+            const size = 0.8 + Math.random() * 1.2;
+            const sway = Math.random() * 50 + 10;
+            const rot1 = Math.random() * 80 - 40;
+            const rot2 = Math.random() * 80 - 40;
+            const rot3 = Math.random() * 180 - 90;
+
+            heart.style.setProperty("--s", size.toFixed(2));
+            heart.style.setProperty("--sway", sway.toFixed(1) + "px");
+            heart.style.setProperty("--rot1", rot1.toFixed(1) + "deg");
+            heart.style.setProperty("--rot2", rot2.toFixed(1) + "deg");
+            heart.style.setProperty("--rot3", rot3.toFixed(1) + "deg");
+
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.fontSize = (36 * size).toFixed(1) + "px";
+            heart.style.animation = `fall ${6 + Math.random() * 4}s linear`;
+
+            document.body.appendChild(heart);
+
+            setTimeout(() => heart.remove(), 11000);
+        }
+
+        setInterval(() => {
+            const total = document.querySelectorAll(".heart").length;
+            if (total < maxHearts) createHeart();
+        }, 300);
+
+        function toggleHearts() {
+            document.body.classList.toggle("reading");
+        }
+
+        // 🎵 CONTROLES DE ÁUDIO
+        const music = document.getElementById("musica");
+        const btn = document.getElementById("playBtn");
+        const volumeSliderSide = document.getElementById("volSide");
+
+        music.volume = 0.15;
+
+        btn.addEventListener("click", () => {
+            if (music.paused) {
+                music.play();
+                btn.classList.remove("paused");
+                btn.classList.add("playing");
+                btn.textContent = "⏸";
+            } else {
+                music.pause();
+                btn.classList.remove("playing");
+                btn.classList.add("paused");
+                btn.textContent = "▶";
+            }
+        });
+
+        volumeSliderSide.addEventListener("input", function () {
+            music.volume = this.value;
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,247 @@
+/* ------------------ Reset e base ------------------ */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html,body { height: 100%; font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, Arial; }
+
+body.theme {
+  min-height: 100%;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(1200px 600px at 10% 10%, rgba(110,13,135,0.18), transparent 10%),
+              linear-gradient(135deg, #1f0130 0%, #0a1a2a 40%);
+  color: #efeefe;
+  padding: 2rem;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* ------------------ Cartão central ------------------ */
+.card {
+  width: min(920px, 96%);
+  background: linear-gradient(180deg, rgba(84,20,140,0.12), rgba(12,74,46,0.06));
+  border-radius: 18px;
+  padding: clamp(1.2rem, 2.4vw, 2.5rem);
+  box-shadow: 0 12px 30px rgba(8,6,20,0.6), inset 0 1px 0 rgba(255,255,255,0.02);
+  backdrop-filter: blur(6px) saturate(120%);
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.36s ease, box-shadow 0.36s ease;
+  z-index: 5;
+}
+
+.card:hover { transform: translateY(-6px); box-shadow: 0 26px 48px rgba(6,4,20,0.7); }
+
+.header { text-align: center; margin-bottom: 1rem; }
+
+.title {
+  font-size: clamp(1.6rem, 3.2vw, 2.6rem);
+  letter-spacing: -0.02em;
+  color: #f6ecff;
+  text-shadow: 0 6px 18px rgba(84,20,140,0.25);
+}
+
+.subtitle {
+  margin-top: .35rem;
+  color: rgba(230,225,255,0.9);
+  font-size: clamp(.9rem, 1.6vw, 1.05rem);
+}
+
+.message {
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.02));
+  padding: 1.1rem;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.03);
+}
+
+.message p {
+  line-height: 1.6;
+  font-size: clamp(1rem, 1.6vw, 1.075rem);
+  color: rgba(245,240,255,0.95);
+  margin-bottom: .9rem;
+}
+
+.quote {
+  display: block;
+  margin: .6rem 0 0.8rem;
+  padding: .6rem .9rem;
+  border-left: 4px solid rgba(130,255,180,0.14);
+  color: #eafbf0;
+  background: linear-gradient(90deg, rgba(84,20,140,0.03), rgba(10,90,60,0.02));
+  border-radius: 8px;
+  font-style: italic;
+}
+
+/* ------------------ Rodapé ------------------ */
+.controls {
+  margin-top: 1rem;
+  display:flex;
+  gap:.6rem;
+  justify-content: center;
+  align-items: center;
+}
+
+.btn {
+  background: linear-gradient(90deg, rgba(140,48,202,0.9), rgba(35,190,110,0.9));
+  color: #fff;
+  padding: .6rem .9rem;
+  border-radius: 999px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 6px 18px rgba(35,10,40,0.35);
+  transition: transform .18s ease, opacity .18s ease;
+  font-size: .95rem;
+}
+
+.btn-outline {
+  background: transparent;
+  border: 1px solid rgba(140,48,202,0.18);
+  color: #efeefe;
+  padding: .55rem .85rem;
+}
+
+/* ------------------ Painel de música ------------------ */
+.music-panel {
+  position: absolute;
+  top: 50%;
+  left: calc(50% + 480px);
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 80px;
+  align-items: center;
+  z-index: 20;
+}
+
+/* Botão de play/pause */
+#playBtn {
+  background: #9b4fd6;
+  border: none;
+  padding: 14px 18px;
+  font-size: 24px;
+  border-radius: 16px;
+  cursor: pointer;
+  color: white;
+  transition: 0.3s;
+}
+
+/* ANIMAÇÃO QUANDO PAUSADO (botão de play) */
+#playBtn.paused {
+  animation: pausePlay 0.9s infinite ease-in-out;
+}
+
+/* ANIMAÇÃO QUANDO TOCANDO (botão de pause) */
+#playBtn.playing {
+  animation: playPlay 0.9s infinite ease-in-out;
+}
+
+@keyframes pausePlay {
+  0%   { transform: scale(1) rotate(0deg); }
+  50%  { transform: scale(1.08) rotate(-8deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+
+@keyframes playPlay {
+  0%   { transform: scale(1) translateX(0); }
+  25%  { transform: scale(1.05) translateX(2px); }
+  50%  { transform: scale(1) translateX(0); }
+  75%  { transform: scale(1.05) translateX(-2px); }
+  100% { transform: scale(1) translateX(0); }
+}
+
+/* Volume lateral */
+#volSide {
+  writing-mode: bt-lr;
+  transform: rotate(-90deg);
+  width: 140px;
+  accent-color: #9b4fd6;
+}
+
+/* ------------------ Corações ------------------ */
+.heart {
+  position: fixed;
+  top: -6vh;
+  pointer-events: none;
+  transform-origin: center;
+  will-change: transform, opacity;
+  z-index: 4;
+  opacity: 0.95;
+  user-select: none;
+}
+
+@keyframes fall {
+  0% { transform: translateY(-10vh) translateX(0) rotate(0deg) scale(0.7); opacity: 0; }
+  10% { opacity: 1; }
+  30% { transform: translateY(25vh) translateX(var(--sway)) rotate(var(--rot1)) scale(var(--s)); }
+  60% { transform: translateY(55vh) translateX(calc(var(--sway) * -1)) rotate(var(--rot2)) scale(calc(var(--s) * 0.95)); }
+  100% { transform: translateY(110vh) translateX(0) rotate(var(--rot3)) scale(calc(var(--s) * 0.9)); opacity: 0.1; }
+}
+
+.depth-1 { filter: drop-shadow(0 6px 14px rgba(150,0,180,0.35)); }
+.depth-2 { filter: drop-shadow(0 4px 10px rgba(150,0,180,0.25)); }
+.depth-3 { filter: drop-shadow(0 2px 6px rgba(150,0,180,0.15)); }
+
+body.reading .heart { display: none !important; }
+
+@media (max-width: 640px) {
+  .card { padding: 1rem; border-radius: 14px; }
+  .controls { flex-direction: column; gap: .5rem; }
+  .music-panel { left: 50%; transform: translate(-50%,-50%); top: auto; bottom: 10px; flex-direction: row; }
+}
+
+@media print {
+  body { background: white; color: black; }
+  .card { box-shadow: none; background: white; border: none; }
+  .heart, .controls { display: none; }
+}
+
+#musica { display: none; }
+
+/* ------------------ RESPONSIVIDADE ------------------ */
+
+/* 📱 CELULAR */
+@media (max-width: 640px) {
+  .music-panel {
+    top: 8px;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  #playBtn {
+    padding: 12px 16px;
+    font-size: 22px;
+  }
+
+  #volSide {
+    width: 130px;
+  }
+
+  /* DESCER O QUADRO PARA CELULAR */
+  .card {
+    transform: translateY(40px);
+  }
+}
+
+/* 📱📲 TABLET */
+@media (min-width: 641px) and (max-width: 1024px) {
+  .music-panel {
+    top: 20px;
+    gap: 16px;
+  }
+
+  #playBtn {
+    padding: 14px 20px;
+    font-size: 24px;
+  }
+
+  #volSide {
+    width: 160px;
+  }
+
+  /* DESCER O QUADRO PARA TABLET */
+  .card {
+    transform: translateY(30px);
+  }
+}
+
+#musica { display: none; }
